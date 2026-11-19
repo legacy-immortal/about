@@ -22,7 +22,7 @@ export function ErrorView({ error }: { error?: Error }) {
                {error?.message || "An unexpected error occurred."}
             </Text>
             <Button
-               variant="cta"
+               variant="solid"
                onClick={() => router.invalidate()}
             >
                Try Again

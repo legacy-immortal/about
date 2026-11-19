@@ -141,7 +141,7 @@ function ColorModeIcon() {
    return colorMode === "dark" ? <LuMoon size={18} /> : <LuSun size={18} />;
 }
 
-interface ColorModeButtonProps extends Omit<IconButtonProps, "aria-label"> {}
+type ColorModeButtonProps = Omit<IconButtonProps, "aria-label">;
 
 const COLOR_MODE_OPTIONS: Array<{
    value: PreferredColorMode;

@@ -51,11 +51,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
          "data-variant": variant,
          "data-size": size,
          ...props,
-      };
+         // eslint-disable-next-line @typescript-eslint/no-explicit-any -- props union (as/href/button) requires broad pass-through typing
+      } as any;
 
       if (as) {
          return (
-            <ChakraButton as={as} {...commonProps} {...(props as never)}>
+            <ChakraButton as={as} {...commonProps}>
                {label(children)}
             </ChakraButton>
          );
@@ -63,14 +64,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
       if (href) {
          return (
-            <ChakraButton as="a" href={href} {...commonProps} {...(props as never)}>
+            <ChakraButton as="a" href={href} {...commonProps}>
                {label(children)}
             </ChakraButton>
          );
       }
 
       return (
-         <ChakraButton {...commonProps} onClick={onClick} {...(props as never)}>
+         <ChakraButton {...commonProps} onClick={onClick}>
             {label(children)}
          </ChakraButton>
       );
