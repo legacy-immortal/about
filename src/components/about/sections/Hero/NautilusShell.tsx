@@ -494,7 +494,7 @@ function Scene({ config }: { config?: SceneConfig }) {
       directionalLightPosition = [5, 5, 5],
       directionalLightIntensity = 0.3,
       shellConfig = {
-         scale: 0.017,
+         scale: 0.024,
          showRadialLines: true,
          numRadialLines: 22,
          radialLineWidth: 1,
@@ -723,8 +723,8 @@ function NautilusShell2DFallback({ className }: { className?: string; sceneConfi
                top: "50%",
                left: "50%",
                transform: "translate(-50%, -50%)",
-               width: "80%",
-               height: "80%",
+               width: "100%",
+               height: "100%",
                transformOrigin: "center center",
             }}
          >
@@ -849,92 +849,9 @@ export default function NautilusShell({ className, sceneConfig }: NautilusShellP
       );
    }
 
-   // Fallback when WebGL is not available OR forced in dev mode
+   // Automatic fallback when WebGL is unavailable, or forced via ?spiral=2d in dev.
    if (!webglAvailable || force2D) {
-      // Dev mode toggle back to 3D
-      if (import.meta.env.DEV && force2D) {
-         return (
-            <>
-               <NautilusShell2DFallback className={className} sceneConfig={sceneConfig} />
-               <button
-                  onClick={() => setForce2D(false)}
-                  style={{
-                     position: 'absolute',
-                     top: '10px',
-                     right: '10px',
-                     zIndex: 1000,
-                     padding: '4px 8px',
-                     background: 'rgba(0,0,0,0.5)',
-                     color: 'white',
-                     border: '1px solid white',
-                     borderRadius: '4px',
-                     cursor: 'pointer',
-                     fontSize: '12px',
-                  }}
-               >
-                  Switch to 3D
-               </button>
-            </>
-         );
-      }
       return <NautilusShell2DFallback className={className} sceneConfig={sceneConfig} />;
-   }
-
-   // Dev mode toggle button
-   if (import.meta.env.DEV) {
-      return (
-         <>
-            <div
-               className={`w-full h-full ${className || ""}`}
-               style={{
-                  background: "transparent",
-                  position: "absolute",
-                  inset: 0,
-                  width: "100%",
-                  height: "100%",
-               }}
-            >
-               <Canvas
-                  camera={{
-                     position: sceneConfig?.cameraPosition || [0, 0, 4.5],
-                     fov: sceneConfig?.cameraFov || 60,
-                  }}
-                  gl={{
-                     antialias: true,
-                     alpha: true,
-                     powerPreference: "high-performance",
-                     failIfMajorPerformanceCaveat: false,
-                  }}
-                  onError={(event) => {
-                     const detail = "message" in event ? String(event.message) : "unknown";
-                     console.log(`WebGL error (fallback active): ${detail}`);
-                  }}
-               >
-                  <Suspense fallback={null}>
-                     <Scene config={sceneConfig} />
-                  </Suspense>
-               </Canvas>
-            </div>
-            <button
-               onClick={() => setForce2D(true)}
-               style={{
-                  position: 'absolute',
-                  top: '10px',
-                  right: '10px',
-                  zIndex: 1000,
-                  padding: '4px 8px',
-                  background: 'rgba(0,0,0,0.5)',
-                  color: 'white',
-                  border: '1px solid white',
-                  borderRadius: '4px',
-                  cursor: 'pointer',
-                  fontSize: '12px',
-               }}
-            >
-               Switch to 2D
-            </button>
-         </>
-      );
    }
    return (
       <div
