@@ -52,13 +52,13 @@ test.describe("About site smoke", () => {
       await expect(concept.getByText("Self-host or host with us")).toBeVisible();
    });
 
-   test("pricing section renders all three plans", async ({ page }) => {
+   test("pricing section is present but hides plan cards when pricing is disabled", async ({ page }) => {
       await page.goto("/#pricing");
       const pricing = page.locator("#pricing");
       await expect(pricing).toBeVisible();
-      await expect(pricing.getByText(/Free/)).toBeVisible();
-      await expect(pricing.getByText(/Vault/)).toBeVisible();
-      await expect(pricing.getByText(/Archive/)).toBeVisible();
+      await expect(pricing.getByText(/Free ❧/)).toHaveCount(0);
+      await expect(pricing.getByText(/Vault ❧/)).toHaveCount(0);
+      await expect(pricing.getByText(/Archive ❧/)).toHaveCount(0);
    });
 
    test("invitation section renders form and invite keys", async ({ page }) => {

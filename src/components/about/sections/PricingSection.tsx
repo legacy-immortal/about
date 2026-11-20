@@ -8,8 +8,7 @@ import { Card, CardBody } from "../ui/Card";
 import { AboutHeading } from "../ui/Heading";
 import { AboutText } from "../ui/Text";
 import { SectionIntro } from "../ui/SectionIntro";
-import { scrollToSection } from "../lib/scrollToSection";
-import { EARLY_ACCESS_ENABLED, loadContent, readPlans, readString, type PlanData } from "../lib/contentLoader";
+import { EARLY_ACCESS_ENABLED, PRICING_CARDS_ENABLED, loadContent, readPlans, readString, type PlanData } from "../lib/contentLoader";
 
 const content = loadContent();
 const pricing = content.pricing?.frontmatter;
@@ -52,7 +51,7 @@ function PricingCard({ data }: PricingCardProps) {
                      variant={isRecommended ? "primary" : "outline"}
                      size="md"
                      width="100%"
-                     onClick={() => scrollToSection(EARLY_ACCESS_ENABLED ? "invitation" : "pricing")}
+                     href={EARLY_ACCESS_ENABLED ? "#invitation" : "#pricing"}
                   >
                      {data.callToAction}
                   </Button>
@@ -85,11 +84,13 @@ export function PricingSection() {
                   lede={readString(pricing, "description", "")}
                />
 
-               <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: "6", md: "8" }}>
-                  {plans.map((plan) => (
-                     <PricingCard key={plan.value} data={plan} />
-                  ))}
-               </SimpleGrid>
+               {PRICING_CARDS_ENABLED ? (
+                  <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: "6", md: "8" }}>
+                     {plans.map((plan) => (
+                        <PricingCard key={plan.value} data={plan} />
+                     ))}
+                  </SimpleGrid>
+               ) : null}
 
                <Box className="closing-panel">
                   <Flex

@@ -270,54 +270,13 @@ test.describe("Pricing section — screenshot reference: 10-49-02, 12-46-31, 12-
       await expect(page.locator("text=Choose how you want to host")).toBeVisible();
    });
 
-   test("renders three pricing tiers: Free $0, Vault $20, Archive $50", async ({ page }) => {
+   test("hides pricing tier cards when pricing cards are disabled", async ({ page }) => {
       const pricingSection = page.locator("#pricing");
       await expect(pricingSection).toBeVisible();
-
-      const hasFree = await page.evaluate(() => document.body.textContent.includes("Free ❧"));
-      const hasVault = await page.evaluate(() => document.body.textContent.includes("Vault ❧"));
-      const hasArchive = await page.evaluate(() => document.body.textContent.includes("Archive ❧"));
-      expect(hasFree).toBe(true);
-      expect(hasVault).toBe(true);
-      expect(hasArchive).toBe(true);
-
-      const hasPrice0 = await page.evaluate(() => document.body.textContent.includes("$0"));
-      const hasPrice20 = await page.evaluate(() => document.body.textContent.includes("$20"));
-      const hasPrice50 = await page.evaluate(() => document.body.textContent.includes("$50"));
-      expect(hasPrice0).toBe(true);
-      expect(hasPrice20).toBe(true);
-      expect(hasPrice50).toBe(true);
-   });
-
-   test("pricing cards display monthly pricing with buttons", async ({ page }) => {
-      const cards = page.locator(".surreal-card");
-      const count = await cards.count();
-      expect(count).toBeGreaterThanOrEqual(3);
-
-      for (let i = 0; i < count; i++) {
-         const card = cards.nth(i);
-         const text = await card.textContent();
-         if (text.includes("$")) {
-            expect(text).toMatch(/\\$\\d+/);
-            const button = card.locator("button, a[role='button']");
-            await expect(button.first()).toBeVisible();
-         }
-      }
-   });
-
-   test("Vault tier is marked as recommended", async ({ page }) => {
-      const vaultText = page.locator("text=/Vault/").first();
-      await expect(vaultText).toBeVisible();
-
-      const vaultCard = vaultText.locator("xpath=ancestor-or-self::*[contains(@class, 'card') or contains(@class, 'Card') or contains(@class, 'surreal-card')][1]");
-      if ((await vaultCard.count()) > 0) {
-         await expect(vaultCard).toBeVisible();
-         const borderColor = await vaultCard.evaluate((el) =>
-            getComputedStyle(el).borderColor
-         );
-         expect(borderColor).not.toBe("");
-         expect(borderColor).not.toBe("rgba(0, 0, 0, 0)");
-      }
+      await expect(pricingSection.getByText(/Free ❧/)).toHaveCount(0);
+      await expect(pricingSection.getByText(/Vault ❧/)).toHaveCount(0);
+      await expect(pricingSection.getByText(/Archive ❧/)).toHaveCount(0);
+      await expect(pricingSection.locator(".surreal-card")).toHaveCount(0);
    });
 });
 

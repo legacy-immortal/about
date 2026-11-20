@@ -102,6 +102,10 @@ function parseBoolEnv(value: unknown): boolean | undefined {
 export const EARLY_ACCESS_ENABLED: boolean =
    parseBoolEnv(import.meta.env?.VITE_EARLY_ACCESS_ENABLED) ?? true;
 
+/** Feature flag for pricing cards display. Defaults to disabled (not wired yet). */
+export const PRICING_CARDS_ENABLED: boolean =
+   parseBoolEnv(import.meta.env?.VITE_PRICING_CARDS_ENABLED) ?? false;
+
 /**
  * Load all markdown content files.
  * Returns a map of filename (without extension) to parsed content.
