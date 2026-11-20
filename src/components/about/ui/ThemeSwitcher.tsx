@@ -1,33 +1,39 @@
 "use client";
 
 import { IconButton } from "@chakra-ui/react";
-import { GiKey, GiNautilusShell } from "react-icons/gi";
-import { useColorMode } from "~/components/ui/theme/color-mode";
+import { LuMonitor, LuMoon, LuSun } from "react-icons/lu";
+import { useColorMode, type PreferredColorMode } from "~/components/ui/theme/color-mode";
 
-/** About header toggle — uses app-wide ColorModeProvider (same key as dashboard). */
+const MODE_ORDER: PreferredColorMode[] = ["light", "dark", "system"];
+
+const MODE_META: Record<PreferredColorMode, { icon: typeof LuSun; label: string }> = {
+   light: { icon: LuSun, label: "Light" },
+   dark: { icon: LuMoon, label: "Dark" },
+   system: { icon: LuMonitor, label: "System" },
+};
+
+/** Generic color-mode toggle cycling light → dark → system. */
 export default function ThemeSwitcher() {
-   const { colorMode, setColorMode } = useColorMode();
+   const { preferredColorMode, setPreferredColorMode } = useColorMode();
 
-   const handleToggle = () => {
-      setColorMode(colorMode === "light" ? "dark" : "light");
-   };
-
-   const CurrentIcon = colorMode === "light" ? GiNautilusShell : GiKey;
-   const nextThemeLabel = colorMode === "light" ? "Vault" : "Archive";
+   const current = MODE_META[preferredColorMode];
+   const nextMode =
+      MODE_ORDER[(MODE_ORDER.indexOf(preferredColorMode) + 1) % MODE_ORDER.length];
+   const next = MODE_META[nextMode];
+   const CurrentIcon = current.icon;
 
    return (
       <IconButton
-         onClick={handleToggle}
-         aria-label={`Switch to ${nextThemeLabel} theme`}
+         onClick={() => setPreferredColorMode(nextMode)}
+         aria-label={`Theme: ${current.label}. Switch to ${next.label}`}
          variant="ghost"
          size="sm"
          color="fg"
-         _dark={{ color: "fg.muted", _hover: { opacity: 0.9 } }}
          _hover={{ opacity: 0.7 }}
-         transition="all 0.3s ease"
-         title={`Switch to ${nextThemeLabel} theme`}
+         transition="all 0.2s ease"
+         title={`Theme: ${current.label} (click for ${next.label})`}
       >
-         <CurrentIcon size={20} aria-hidden />
+         <CurrentIcon size={18} aria-hidden />
       </IconButton>
    );
 }
