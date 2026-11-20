@@ -18,6 +18,11 @@ const PRODUCT_LINKS = [
    ...(EARLY_ACCESS_ENABLED ? [{ label: "Early Access", href: "#invitation" }] : []),
 ] as const;
 
+const SOURCE_LINKS = [
+   { label: "GitHub", href: "https://github.com/legacy-immortal/about" },
+   { label: "Forgejo", href: "https://immortal-forge.onrender.com/legacy-immortal/about" },
+] as const;
+
 export function Footer() {
    return (
       <Box as="footer" mt="auto" data-footer="true">
@@ -48,6 +53,26 @@ export function Footer() {
                      {PRODUCT_LINKS.map((link) => (
                         <List.Item key={link.href}>
                            <Link href={link.href} className="footer__link">
+                              {link.label}
+                           </Link>
+                        </List.Item>
+                     ))}
+                  </List.Root>
+               </Box>
+
+               <Box>
+                  <Box as="h3" className="footer__heading" mb="4">
+                     Source
+                  </Box>
+                  <List.Root display="flex" flexDirection="column" gap="2.5">
+                     {SOURCE_LINKS.map((link) => (
+                        <List.Item key={link.href}>
+                           <Link
+                              href={link.href}
+                              className="footer__link"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                           >
                               {link.label}
                            </Link>
                         </List.Item>
