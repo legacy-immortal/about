@@ -114,7 +114,7 @@ test.describe("Navigation header — screenshot reference: all screenshots", () 
       }
    });
 
-   test("displays nav links: Features, Concept, Pricing, Alpha Access", async ({ page }) => {
+   test("displays nav links: Features, Concept, Pricing", async ({ page }) => {
       const links = await getNavLinks(page);
       const names = links.map((l) => l.name.toLowerCase());
 
@@ -122,12 +122,12 @@ test.describe("Navigation header — screenshot reference: all screenshots", () 
       expect(names.some((n) => n.includes("concept"))).toBe(true);
       expect(names.some((n) => n.includes("pricing"))).toBe(true);
       expect(
-         names.some((n) => n.includes("alpha") || n.includes("access") || n.includes("invite"))
-      ).toBe(true);
+         names.some((n) => n.includes("alpha") || n.includes("invite") || n.includes("early access"))
+      ).toBe(false);
    });
 
    test("CTA button in header is visible and clickable", async ({ page }) => {
-      const cta = page.locator("header").getByRole("link", { name: /Get (Alpha |Invite )?Access|Get Invite Keys/ });
+      const cta = page.locator("header").getByRole("link", { name: /View pricing|Get (Alpha |Invite )?Access|Get Invite Keys/ });
       await expect(cta.first()).toBeVisible();
    });
 
@@ -281,37 +281,18 @@ test.describe("Pricing section — screenshot reference: 10-49-02, 12-46-31, 12-
 });
 
 // ---------------------------------------------------------------------------
-// Invitation section
+// Invitation section (disabled)
 // ---------------------------------------------------------------------------
-test.describe("Invitation section — screenshot reference: 07-23-54, 11-01-21", () => {
+test.describe("Invitation section — disabled", () => {
    test.beforeEach(async ({ page }) => {
       await page.goto("/");
       await page.waitForLoadState("networkidle");
    });
 
-   test("shows 'Early Access' / 'Pre-alpha access' heading", async ({ page }) => {
-      await expect(page.getByRole("link", { name: /Pre-alpha access|Early Access/ }).first()).toBeVisible();
-      await expect(page.locator("#invitation")).toBeVisible();
-      await expect(page.locator("text=Early Access").first()).toBeVisible();
-   });
-
-   test("renders waitlist form with email input", async ({ page }) => {
-      const emailInput = page.getByLabel(/Email Address/);
-      await expect(emailInput).toBeVisible();
-   });
-
-   test("shows waitlist submission button", async ({ page }) => {
-      const button = page.getByRole("button", { name: /Join the waitlist|Get Invite Keys/ });
-      await expect(button.first()).toBeVisible();
-   });
-
-   test("displays daily limit: 5 keys per invite, resets midnight UTC", async ({ page }) => {
-      const hasFive = await page.evaluate(() => document.body.textContent.includes("5"));
-      const hasKeysPerInvite = await page.evaluate(() => document.body.textContent.includes("Keys per invite"));
-      const hasReset = await page.evaluate(() => document.body.textContent.includes("Resets midnight UTC"));
-      expect(hasFive).toBe(true);
-      expect(hasKeysPerInvite).toBe(true);
-      expect(hasReset).toBe(true);
+   test("does not render invitation/early access UI when feature is disabled", async ({ page }) => {
+      await expect(page.locator("#invitation")).toHaveCount(0);
+      await expect(page.getByRole("link", { name: /Early Access|Pre-alpha access/ })).toHaveCount(0);
+      await expect(page.getByRole("button", { name: /Join the waitlist|Get Invite Keys/ })).toHaveCount(0);
    });
 });
 

@@ -349,7 +349,7 @@ test.describe("Layout integrity", () => {
    });
 
    test("section vertical padding is consistent", async ({ page }) => {
-      const sections = ["#features", "#concept", "#pricing", "#invitation", "#cta"];
+      const sections = ["#features", "#concept", "#pricing", "#cta"];
 
       for (const selector of sections) {
          const section = page.locator(selector);

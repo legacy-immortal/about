@@ -26,9 +26,6 @@ test.describe("About site smoke", () => {
 
       await page.locator("nav").getByRole("link", { name: "Pricing" }).click();
       await expect(page.locator("#pricing")).toBeVisible();
-
-      await page.locator("nav").getByRole("link", { name: "Early Access" }).click();
-      await expect(page.locator("#invitation")).toBeVisible();
    });
 
    test("features section renders all feature cards", async ({ page }) => {
@@ -61,21 +58,17 @@ test.describe("About site smoke", () => {
       await expect(pricing.getByText(/Archive ❧/)).toHaveCount(0);
    });
 
-   test("invitation section renders form and invite keys", async ({ page }) => {
-      await page.goto("/#invitation");
-      const invitation = page.locator("#invitation");
-      await expect(invitation).toBeVisible();
-      await expect(invitation.getByRole("heading", { name: /Early Access/ })).toBeVisible();
-      await expect(invitation.getByLabel(/Email Address/)).toBeVisible();
-      await expect(invitation.getByText(/Keys per Invite/)).toBeVisible();
-      await expect(invitation.getByText("5")).toBeVisible();
+   test("invitation section is hidden when early access is disabled", async ({ page }) => {
+      await page.goto("/");
+      await expect(page.locator("#invitation")).toHaveCount(0);
+      await expect(page.locator("nav").getByRole("link", { name: "Early Access" })).toHaveCount(0);
    });
 
-   test("CTA section renders with invite button", async ({ page }) => {
+   test("CTA section renders primary call to action", async ({ page }) => {
       await page.goto("/");
       await expect(page.getByRole("heading", { name: "Build Your Legacy" })).toBeVisible();
       await expect(
-         page.locator("#cta").getByRole("link", { name: /Get Invite Keys/ })
+         page.locator("#cta").getByRole("link", { name: /View pricing|Reach out/ })
       ).toBeVisible();
    });
 
@@ -83,7 +76,8 @@ test.describe("About site smoke", () => {
       await page.goto("/");
       const footer = page.locator("footer");
       await expect(footer).toBeVisible();
-      await expect(footer.getByRole("link", { name: "Early Access" })).toBeVisible();
+      await expect(footer.getByRole("link", { name: "Pricing" })).toBeVisible();
+      await expect(footer.getByRole("link", { name: "Early Access" })).toHaveCount(0);
       await expect(footer.getByText(/© 2026 Legacy Immortal/)).toBeVisible();
    });
 });

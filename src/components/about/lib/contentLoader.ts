@@ -98,9 +98,9 @@ function parseBoolEnv(value: unknown): boolean | undefined {
    return undefined;
 }
 
-/** Feature flag for the early access / alpha invitation flow. Defaults to enabled. */
+/** Feature flag for the early access / alpha invitation flow. Defaults to disabled. */
 export const EARLY_ACCESS_ENABLED: boolean =
-   parseBoolEnv(import.meta.env?.VITE_EARLY_ACCESS_ENABLED) ?? true;
+   parseBoolEnv(import.meta.env?.VITE_EARLY_ACCESS_ENABLED) ?? false;
 
 /** Feature flag for pricing cards display. Defaults to disabled (not wired yet). */
 export const PRICING_CARDS_ENABLED: boolean =
