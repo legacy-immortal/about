@@ -9,12 +9,6 @@ interface AppLayoutProps {
 }
 
 /**
- * Reserve space for the fixed header so content and the hero spiral start
- * below it. Kept in sync with `--about-header-h` in `styles/about/about.css`.
- */
-const HEADER_OFFSET = "4.5rem";
-
-/**
  * About page chrome. Wrapper `data-about-site` scopes `about.css` so the
  * about palette and flat styling do not leak into dashboard routes.
  */
@@ -30,7 +24,12 @@ export function AppLayout({ children }: AppLayoutProps) {
             Skip to content
          </a>
          <Header />
-         <main id="main-content" style={{ flex: 1, minHeight: "100vh", paddingTop: HEADER_OFFSET }}>{children}</main>
+         <main
+            id="main-content"
+            style={{ flex: 1, minHeight: "100dvh", paddingTop: "var(--about-header-h)" }}
+         >
+            {children}
+         </main>
          <Footer />
       </div>
    );

@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
+process.env.MIDSCENE_RUN_DIR ??= "e2e/runs";
+
 /**
  * Independent e2e test runner for the about site.
  * Serves against the local Vite dev server at http://localhost:5173/

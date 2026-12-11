@@ -120,3 +120,5 @@ export const aboutSystem = createSystem(defaultSystem._config, {
       },
    },
 });
+
+export default aboutSystem;

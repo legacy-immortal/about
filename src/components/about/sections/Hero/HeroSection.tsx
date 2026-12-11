@@ -35,7 +35,12 @@ export function HeroSection() {
          <Box
             className="hero__spiral"
             position="absolute"
-            inset="0"
+            top="0"
+            bottom="0"
+            right="0"
+            left="auto"
+            w={{ lg: "50%", xl: "45%" }}
+            hideBelow="lg"
             zIndex="0"
             pointerEvents="none"
             data-hero-spiral="true"
@@ -51,7 +56,7 @@ export function HeroSection() {
                   templateColumns={{ base: "1fr", lg: "minmax(0, 7fr) minmax(0, 5fr)" }}
                   gap="8"
                   alignItems="center"
-                  minH={{ base: "auto", lg: "calc(100vh - var(--about-header-h))" }}
+                  minH={{ base: "auto", lg: "calc(100dvh - var(--about-header-h))" }}
                   py={{ base: "20", lg: "28" }}
                >
                   <GridItem>

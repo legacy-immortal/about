@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "postinstall": "bun run typegen",
+    "typegen": "chakra typegen src/components/about/theme/aboutTheme.ts",
     "build": "vite build && bun scripts/check-built-assets.mjs",
     "check:build-assets": "bun scripts/check-built-assets.mjs",
     "preview": "vite preview",
     "deploy": "gh-pages -d dist --nojekyll",
-    "test:midscene": "bun test tests/midscene/suites",
-    "test:personas": "CAMOUFOX_MIDSCENE_INTEGRATION=1 bun test tests/midscene/suites/persona-walkthroughs.spec.ts",
-    "test:personas:all": "CAMOUFOX_MIDSCENE_INTEGRATION=1 bun run tests/midscene/suites/persona-walkthroughs.spec.ts",
+    "test:midscene": "MIDSCENE_RUN_DIR=e2e/runs bun test tests/midscene/suites",
+    "test:personas": "MIDSCENE_RUN_DIR=e2e/runs CAMOUFOX_MIDSCENE_INTEGRATION=1 bun test tests/midscene/suites/persona-walkthroughs.spec.ts",
+    "test:personas:all": "MIDSCENE_RUN_DIR=e2e/runs CAMOUFOX_MIDSCENE_INTEGRATION=1 bun run tests/midscene/suites/persona-walkthroughs.spec.ts",
     "lint": "eslint src/ --ext .ts,.tsx",
     "lint:fix": "eslint src/ --ext .ts,.tsx --fix",
     "format": "prettier src/ --write",
@@ -33,6 +35,7 @@
     "three": "^0.160.0"
   },
   "devDependencies": {
+    "@chakra-ui/cli": "3.38.0",
     "@playwright/test": "^1.60.0",
     "@tanstack/router-plugin": "^1.168.48",
     "@types/react": "^18.3.0",

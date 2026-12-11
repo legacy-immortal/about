@@ -39,12 +39,11 @@
     {
       "value": "archive",
       "title": "Archive ❧",
-      "description": "Maximum resilience, redundancy, and durability with generous storage — for families, estates, and long-term legacies.",
+      "description": "Maximum resilience and durability with generous storage — for families, estates, and long-term legacies.",
       "features": [
         { "label": "500GB fast storage, 5000GB cold storage", "infoText": "Multi-region replication" },
         { "label": "Maximum resilience & redundancy" },
-        { "label": "Dedicated account support & assistance" },
-        { "label": "Multi-region replication" }
+        { "label": "Dedicated account support & assistance" }
       ],
       "priceCurrency": "US",
       "priceSymbol": "$",

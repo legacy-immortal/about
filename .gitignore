@@ -12,4 +12,5 @@ routeTree.gen.ts
 
 test-results/
 e2e/out/
+e2e/runs/
 refs/

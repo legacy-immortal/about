@@ -25,7 +25,7 @@ function PricingCard({ data }: PricingCardProps) {
       <Card className="tier" padding="none" data-recommended={isRecommended ? "true" : "false"}>
          <CardBody gap="0">
             <VStack align="stretch" gap="0" flex="1">
-               <Flex align="baseline" justify="space-between" gap="3">
+               <Flex align="baseline" justify="space-between" gap="3" flexWrap="wrap">
                   <AboutHeading as="h3" className="tier__title">
                      {data.title}
                   </AboutHeading>
@@ -85,7 +85,7 @@ export function PricingSection() {
                />
 
                {PRICING_CARDS_ENABLED ? (
-                  <SimpleGrid columns={{ base: 1, md: 3 }} gap={{ base: "6", md: "8" }}>
+                  <SimpleGrid columns={{ base: 1, md: 2, xl: 3 }} gap={{ base: "6", md: "8" }}>
                      {plans.map((plan) => (
                         <PricingCard key={plan.value} data={plan} />
                      ))}

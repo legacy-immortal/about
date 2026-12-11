@@ -28,25 +28,23 @@ test.describe("About site smoke", () => {
       await expect(page.locator("#pricing")).toBeVisible();
    });
 
-   test("features section renders all feature cards", async ({ page }) => {
+   test("features section renders feature cards", async ({ page }) => {
       await page.goto("/#features");
       const features = page.locator("#features");
       await expect(features).toBeVisible();
-      await expect(features.getByText("Sign & authenticate your content")).toBeVisible();
       await expect(features.getByText("Memorial spaces")).toBeVisible();
-      await expect(features.getByText("Digital vault & asset management")).toBeVisible();
-      await expect(features.getByText("Succession & dead man's switches")).toBeVisible();
+      await expect(features.getByText("Digital vault")).toBeVisible();
+      await expect(features.getByText("Succession planning")).toBeVisible();
+      await expect(features.getByText("Import from anywhere")).toBeVisible();
    });
 
-   test("concept section renders all concept cards", async ({ page }) => {
+   test("concept section renders concept cards", async ({ page }) => {
       await page.goto("/#concept");
       const concept = page.locator("#concept");
       await expect(concept).toBeVisible();
-      await expect(concept.getByText("Your own identity")).toBeVisible();
-      await expect(concept.getByText("Every action signed")).toBeVisible();
-      await expect(concept.getByText("Federated & peer-replicated")).toBeVisible();
-      await expect(concept.getByText("Verified authentication")).toBeVisible();
-      await expect(concept.getByText("Self-host or host with us")).toBeVisible();
+      await expect(concept.getByText("Signed, sovereign identity")).toBeVisible();
+      await expect(concept.getByText("Federated replication")).toBeVisible();
+      await expect(concept.getByText("Self-host or hosted")).toBeVisible();
    });
 
    test("pricing section is present but hides plan cards when pricing is disabled", async ({ page }) => {

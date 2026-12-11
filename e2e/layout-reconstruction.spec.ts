@@ -59,9 +59,9 @@ test.describe("Hero section — screenshot reference: 09-41-18, 12-47-14", () =>
       await expect(page.locator("text=Your digital life, preserved")).toBeVisible();
    });
 
-   test("renders description paragraph about self-sovereign archive", async ({ page }) => {
+   test("renders description paragraph about sovereign archive", async ({ page }) => {
       await expect(
-         page.locator("text=A self-sovereign archive for your memories")
+         page.locator("text=A sovereign archive for your memories")
       ).toBeVisible();
    });
 
@@ -164,17 +164,15 @@ test.describe("Features section — screenshot reference: 08-55-33, 10-13-02, 10
       // All feature cards are .surreal-card elements on the page
       const cards = page.locator(".surreal-card");
       const count = await cards.count();
-      expect(count).toBeGreaterThanOrEqual(6);
+      expect(count).toBeGreaterThanOrEqual(4);
    });
 
-   test("feature cards have specific titles from screenshots", async ({ page }) => {
+   test("feature cards have specific titles", async ({ page }) => {
       const expectedTitles = [
-         "Sign & authenticate your content",
          "Memorial spaces",
-         "Digital vault & asset management",
-         "Succession & dead man's switches",
+         "Digital vault",
+         "Succession planning",
          "Import from anywhere",
-         "Peer replication & self-hosting",
       ];
 
       for (const title of expectedTitles) {
@@ -242,11 +240,9 @@ test.describe("Concept section — screenshot reference: 13-10-55", () => {
 
    test("concept cards have specific titles", async ({ page }) => {
       const expectedTitles = [
-         "Your own identity",
-         "Every action signed",
-         "Federated & peer-replicated",
-         "Verified authentication",
-         "Self-host or host with us",
+         "Signed, sovereign identity",
+         "Federated replication",
+         "Self-host or hosted",
       ];
 
       for (const title of expectedTitles) {

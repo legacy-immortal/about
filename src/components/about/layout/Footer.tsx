@@ -6,7 +6,7 @@ import { EARLY_ACCESS_ENABLED } from "../lib/contentLoader";
 const BRAND_NAME = "Legacy Immortal";
 const BRAND_INITIALS = "LI";
 const DESCRIPTION =
-   "A self-sovereign archive for your memories, stories, and digital assets. Signed by you, replicated to peers you trust, and readable long after any single server is gone.";
+   "A sovereign archive for memories, stories, and digital assets — built to outlive any single server.";
 const COPYRIGHT = "© 2026 Legacy Immortal. All rights reserved.";
 const CLOSING_NOTE = "No algorithms. No data sales. No expiration dates.";
 
@@ -91,9 +91,6 @@ export function Footer() {
             >
                <Text color="fg.subtle" fontSize="sm">
                   {COPYRIGHT}
-               </Text>
-               <Text color="fg.subtle" fontSize="sm">
-                  Self-host it, or let us host it.
                </Text>
             </Flex>
          </Container>

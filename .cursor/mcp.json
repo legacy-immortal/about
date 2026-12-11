@@ -1,5 +1,9 @@
 {
   "mcpServers": {
+    "chakra-ui": {
+      "command": "npx",
+      "args": ["-y", "@chakra-ui/react-mcp"]
+    },
     "motion": {
       "url": "https://mcp.motion.dev"
     },

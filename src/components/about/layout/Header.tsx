@@ -60,7 +60,7 @@ export function Header() {
          data-header="true"
       >
          <Box maxW="container.xl" mx="auto" px={{ base: "5", md: "8" }} py="3">
-            <Flex as="nav" align="center" justify="space-between" gap="6">
+            <Flex as="nav" align="center" justify="space-between" gap={{ base: "2", md: "4", lg: "6" }}>
                <Link
                   asChild
                   className="brand"
@@ -71,27 +71,27 @@ export function Header() {
                      <Box as="span" className="brand__stamp" aria-hidden="true">
                         {BRAND_INITIALS}
                      </Box>
-                     <Box as="span" className="brand__name">
+                     <Box as="span" className="brand__name" hideBelow="sm" whiteSpace="nowrap">
                         {BRAND_NAME}
                      </Box>
                   </RouterLink>
                </Link>
 
-               <Box hideBelow="md">
-                  <Flex align="center" gap="7">
+               <Box hideBelow="lg">
+                  <Flex align="center" gap={{ md: "5", lg: "7" }}>
                      {processedNavLinks.map((link) =>
                         navLink(link.label, link.href, link.href),
                      )}
                   </Flex>
                </Box>
 
-               <Flex align="center" gap="3">
+               <Flex align="center" gap={{ base: "2", md: "3" }}>
                   <ThemeSwitcher />
                   <Button href={CTA_HREF} variant="cta" size="sm">
                      {CTA_TEXT}
                   </Button>
 
-                  <Box hideFrom="md">
+                  <Box hideFrom="lg">
                      <IconButton
                         id="mobile-menu-button"
                         aria-label="Toggle mobile menu"
@@ -110,7 +110,20 @@ export function Header() {
             </Flex>
 
             {mobileMenuOpen ? (
-               <Box hideFrom="md" mt="4" pb="2" pt="4">
+               <Box
+                  hideFrom="lg"
+                  position="absolute"
+                  top="100%"
+                  left="0"
+                  right="0"
+                  bg="bg"
+                  boxShadow="md"
+                  px={{ base: "5", md: "8" }}
+                  py="4"
+                  maxH="calc(100dvh - var(--about-header-h))"
+                  overflowY="auto"
+                  onClick={() => setMobileMenuOpen(false)}
+               >
                   <Flex direction="column" gap="3">
                      {processedNavLinks.map((link) =>
                         navLink(link.label, link.href, `mobile-${link.href}`),
